@@ -1,0 +1,12 @@
+digraph G { rankdir=BT; nodesep=0.3; node [shape=record, fontname="DejaVu Sans", fontsize=11]; edge [fontname="DejaVu Sans", fontsize=10];
+Hesap [label="{«soyut» Hesap|- no_ : string\l- bakiye_ : Para\l- gunluk_\l|+ paraYatir()\l+ paraCek()\l+ aySonu() = 0\l+ ozet() = 0\l# cekilebilirMi()\l}"];
+V [label="{VadesizHesap|- ekLimit_\l- ucret_\l}"]; L [label="{VadeliHesap|- vade_ : Tarih\l- yillikFaiz_\l}"]; K [label="{KrediKartiHesabi|- limit_\l- gecikmeFaizi_\l}"];
+Banka [label="{Banka|- bugun_ : Tarih\l|+ havale()\l+ aySonuIslet()\l+ ornekVeriEkle()\l}"]; M [label="{Musteri|- no_\l- ad_\l}"];
+S [label="{SinirliGunluk\<T\>|- kapasite_\l}"]; Q [label="{Kuyruk\<T\>|+ ekle()\l+ cikar()\l+ begin() / end()\l}"]; I [label="{Islem|tur, tutar\lsonrakiBakiye, tarih\l}"];
+P [label="{Para|- kurus_\l}"]; T [label="{Tarih|yil, ay, gun\l}"];
+{V L K} -> Hesap [arrowhead=onormal];
+Hesap -> Banka [dir=both, arrowtail=none, arrowhead=odiamond, label="shared_ptr"];
+Hesap -> M [arrowhead=odiamond, label="shared_ptr"];
+M -> Banka [arrowhead=diamond, label="unique_ptr"];
+S -> Hesap [arrowhead=diamond]; Q -> S [arrowhead=diamond]; I -> S [style=dashed, label="T = Islem"];
+P -> I [arrowhead=diamond]; T -> I [arrowhead=diamond]; }
